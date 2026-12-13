@@ -59,3 +59,13 @@ If you find this project useful, consider giving it a star on GitHub!
 It helps others discover the project and motivates us to keep improving.
 
 [![Home Assistant - A project from the Open Home Foundation](https://www.openhomefoundation.org/badges/home-assistant.png)](https://www.openhomefoundation.org/)
+
+## Location tracking in the `minimal` flavor
+
+The `minimal` flavor (for GrapheneOS and other devices without Google Play Services) reports location using only the
+platform `LocationManager`, tuned for low battery usage:
+
+- Background location uses the passive provider plus one slow (5 min), distance filtered (100 m) request.
+- High accuracy mode (optional) uses GPS in a foreground service, as in the `full` flavor.
+- There is no on-device geofencing: Home Assistant derives zones from the reported coordinates. The zone sensor,
+  `android.zone_entered` / `android.zone_exited` events and "zone only" location reporting are therefore not available.

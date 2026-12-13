@@ -35,8 +35,16 @@ class SensorReceiver : SensorReceiverBase() {
     @SuppressLint("InlinedApi")
     override val skippableActions = mapOf(
         "android.app.action.NEXT_ALARM_CLOCK_CHANGED" to listOf(NextAlarmManager.nextAlarm.id),
-        "android.bluetooth.device.action.ACL_CONNECTED" to listOf(BluetoothSensorManager.bluetoothConnection.id),
-        "android.bluetooth.device.action.ACL_DISCONNECTED" to listOf(BluetoothSensorManager.bluetoothConnection.id),
+        "android.bluetooth.device.action.ACL_CONNECTED" to listOf(
+            BluetoothSensorManager.bluetoothConnection.id,
+            // High accuracy mode can depend on connected Bluetooth devices (e.g. a car)
+            LocationSensorManager.backgroundLocation.id,
+        ),
+        "android.bluetooth.device.action.ACL_DISCONNECTED" to listOf(
+            BluetoothSensorManager.bluetoothConnection.id,
+            // High accuracy mode can depend on connected Bluetooth devices (e.g. a car)
+            LocationSensorManager.backgroundLocation.id,
+        ),
         "com.oculus.intent.action.MOUNT_STATE_CHANGED" to listOf(QuestSensorManager.headsetMounted.id),
         "android.net.wifi.WIFI_AP_STATE_CHANGED" to listOf(NetworkSensorManager.hotspotState.id),
         BluetoothAdapter.ACTION_STATE_CHANGED to listOf(BluetoothSensorManager.bluetoothState.id),
